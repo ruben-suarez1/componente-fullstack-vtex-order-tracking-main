@@ -1,0 +1,16 @@
+{
+  "memory": 256,
+  "ttl": 10,
+  "timeout": 10,
+
+  "routes": {
+    "status": {
+      "path": "/_status",
+      "public": true
+    },
+    "orderTracking": {
+      "path": "/_v/order-tracking",
+      "public": true
+    }
+  }
+}

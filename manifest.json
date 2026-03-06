@@ -1,0 +1,58 @@
+{
+  "vendor": "asylummarketing",
+  "name": "component-order-tracking",
+  "version": "0.0.1",
+  "title": "Order Tracking",
+  "description": "Order tracking using VTEX OMS",
+  "builders": {
+    "react": "3.x",
+    "node": "6.x",
+    "messages": "1.x",
+    "docs": "0.x",
+    "store": "0.x"
+  },
+  "routes": {
+    "status": {
+      "path": "/_status",
+      "public": true,
+      "handler": "status"
+    },
+    "orderTracking": {
+      "path": "/_v/order-tracking",
+      "public": true,
+      "handler": "orderTracking"
+    }
+  },
+  "policies": [
+    {
+      "name": "outbound-access",
+      "attrs": {
+        "host": "asylummarketing.vtexcommercestable.com.br"
+      }
+    }
+  ],
+  "dependencies": {
+    "vtex.render-runtime": "8.x",
+    "vtex.orders-graphql": "0.x",
+    "vtex.css-handles": "0.x",
+    "vtex.styleguide": "9.x"
+  },
+  "registries": [
+    "smartcheckout"
+  ],
+  "settingsSchema": {
+    "title": "Order Tracking Settings",
+    "type": "object",
+    "properties": {
+      "omsAppKey": {
+        "title": "OMS AppKey",
+        "type": "string"
+      },
+      "omsAppToken": {
+        "title": "OMS AppToken",
+        "type": "string"
+      }
+    }
+  },
+  "$schema": "https://raw.githubusercontent.com/vtex/node-vtex-api/master/gen/manifest.schema"
+}
